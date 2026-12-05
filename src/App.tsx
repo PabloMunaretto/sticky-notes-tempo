@@ -1,3 +1,8 @@
+import { useReducer } from 'react';
+import { notesReducer } from './notes/reducer';
+import { Board } from './ui/Board';
+
 export function App() {
-  return <main>Sticky notes</main>;
+  const [notes, dispatch] = useReducer(notesReducer, []);
+  return <Board notes={notes} dispatch={dispatch} />;
 }

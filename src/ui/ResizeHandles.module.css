@@ -1,0 +1,11 @@
+.handle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  border: 1px solid #5b6770;
+  border-radius: 2px;
+  background: #fff;
+  opacity: 0;
+}
