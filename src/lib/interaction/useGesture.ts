@@ -6,12 +6,19 @@ import type { Gesture, GestureConfig, GestureEvent, Outcome, PressTarget } from 
 
 interface UseGestureOptions<Id> {
   readonly boardRef: RefObject<HTMLElement | null>;
+  readonly trashRef: RefObject<HTMLElement | null>;
   readonly minSize: Size;
   readonly threshold: number;
   readonly onOutcome: (outcome: Outcome<Id>) => void;
 }
 
-export function useGesture<Id>({ boardRef, minSize, threshold, onOutcome }: UseGestureOptions<Id>) {
+export function useGesture<Id>({
+  boardRef,
+  trashRef,
+  minSize,
+  threshold,
+  onOutcome,
+}: UseGestureOptions<Id>) {
   const [gesture, setGesture] = useState<Gesture<Id>>(IDLE);
   const onOutcomeRef = useRef(onOutcome);
   const stopRef = useRef<(() => void) | null>(null);
@@ -22,17 +29,25 @@ export function useGesture<Id>({ boardRef, minSize, threshold, onOutcome }: UseG
   useEffect(() => () => stopRef.current?.(), []);
 
   const press = useCallback(
-    (event: ReactPointerEvent<HTMLElement>, target: PressTarget<Id>) => {
+    (event: ReactPointerEvent<HTMLElement>, target: PressTarget<Id>): boolean => {
       const board = boardRef.current;
-      if (event.button !== 0 || stopRef.current !== null || !board) return;
+      if (event.button !== 0 || stopRef.current !== null || !board) return false;
 
       // Measured once per gesture: reading layout on every move would force reflows.
       const box = board.getBoundingClientRect();
+      const trashBox = trashRef.current?.getBoundingClientRect();
       const config: GestureConfig = {
         bounds: { width: box.width, height: box.height },
         minSize,
         threshold,
-        trash: null,
+        trash: trashBox
+          ? {
+              x: trashBox.left - box.left,
+              y: trashBox.top - box.top,
+              width: trashBox.width,
+              height: trashBox.height,
+            }
+          : null,
       };
       const toBoard = (e: { clientX: number; clientY: number }): Point => ({
         x: e.clientX - box.left,
@@ -98,8 +113,9 @@ export function useGesture<Id>({ boardRef, minSize, threshold, onOutcome }: UseG
       window.addEventListener('keydown', onKey);
       stopRef.current = stop;
       apply({ type: 'press', point: toBoard(event), target });
+      return true;
     },
-    [boardRef, minSize, threshold],
+    [boardRef, trashRef, minSize, threshold],
   );
 
   return { gesture, press };

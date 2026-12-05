@@ -1,0 +1,29 @@
+.toast {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #212529;
+  color: #fff;
+  font-size: 14px;
+}
+
+.undo {
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #ffd43b;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.undo:focus-visible {
+  outline: 2px solid #ffd43b;
+}

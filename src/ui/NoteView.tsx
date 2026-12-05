@@ -11,10 +11,16 @@ import { ResizeHandles } from './ResizeHandles';
 interface NoteViewProps {
   readonly note: Note;
   readonly preview: Rect | null;
+  readonly overTrash: boolean;
   readonly onPress: (event: ReactPointerEvent<HTMLElement>, target: PressTarget<NoteId>) => void;
 }
 
-export const NoteView = memo(function NoteView({ note, preview, onPress }: NoteViewProps) {
+export const NoteView = memo(function NoteView({
+  note,
+  preview,
+  overTrash,
+  onPress,
+}: NoteViewProps) {
   const rect = preview ?? note.rect;
   const pressHandle = (event: ReactPointerEvent<HTMLElement>, handle: Handle) => {
     onPress(event, { kind: 'handle', id: note.id, rect: note.rect, handle });
@@ -24,7 +30,8 @@ export const NoteView = memo(function NoteView({ note, preview, onPress }: NoteV
     <div
       className={styles['note']}
       data-lifted={preview !== null}
-      style={rectStyle(rect)}
+      data-over-trash={overTrash}
+      style={{ ...rectStyle(rect), zIndex: note.z }}
       onPointerDown={(event) => {
         onPress(event, { kind: 'note', id: note.id, rect: note.rect });
       }}

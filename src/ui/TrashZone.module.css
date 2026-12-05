@@ -1,0 +1,28 @@
+.trash {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  display: grid;
+  width: 96px;
+  height: 96px;
+  box-sizing: border-box;
+  place-items: center;
+  border: 2px dashed #8a949c;
+  border-radius: 12px;
+  color: #5b6770;
+  pointer-events: none;
+  transition: transform 120ms;
+}
+
+.trash[data-active='true'] {
+  transform: scale(1.1);
+  border-color: #c92a2a;
+  background: rgb(201 42 42 / 12%);
+  color: #c92a2a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trash {
+    transition: none;
+  }
+}

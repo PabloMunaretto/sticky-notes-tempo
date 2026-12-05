@@ -4,6 +4,12 @@
   height: 100%;
   overflow: hidden;
   background: #e9ecef;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
   cursor: crosshair;
 }
 
