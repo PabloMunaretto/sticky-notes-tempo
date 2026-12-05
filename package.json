@@ -11,7 +11,7 @@
     "lint": "eslint . --max-warnings 0",
     "format:check": "prettier --check .",
     "format": "prettier --write .",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run",
     "unused": "knip",
     "deps:check": "node scripts/check-deps.mjs",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm unused && pnpm deps:check && pnpm test"
