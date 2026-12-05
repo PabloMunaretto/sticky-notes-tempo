@@ -24,6 +24,7 @@ function activeGesture(gesture: Gesture<NoteId>, id: NoteId) {
 export function Board({ notes, dispatch }: BoardProps) {
   const boardRef = useRef<HTMLDivElement>(null);
   const trashRef = useRef<HTMLDivElement>(null);
+  const [editingId, setEditingId] = useState<NoteId | null>(null);
   // Shortcut: one undo slot; a second delete replaces the first. Upgrade: keep a stack.
   const [lastDeleted, setLastDeleted] = useState<Note | null>(null);
 
@@ -58,6 +59,16 @@ export function Board({ notes, dispatch }: BoardProps) {
     },
     [dispatch, press],
   );
+  const startEditing = useCallback((id: NoteId) => {
+    setEditingId(id);
+  }, []);
+  const commitText = useCallback(
+    (id: NoteId, text: string) => {
+      setEditingId(null);
+      dispatch({ type: 'note/edited', id, text });
+    },
+    [dispatch],
+  );
   const undo = useCallback(() => {
     if (lastDeleted) dispatch({ type: 'note/restored', note: lastDeleted });
     setLastDeleted(null);
@@ -84,7 +95,10 @@ export function Board({ notes, dispatch }: BoardProps) {
               note={note}
               preview={active?.preview ?? null}
               overTrash={active?.kind === 'dragging' && active.overTrash}
+              editing={editingId === note.id}
               onPress={pressNote}
+              onEdit={startEditing}
+              onCommit={commitText}
             />
           );
         })}

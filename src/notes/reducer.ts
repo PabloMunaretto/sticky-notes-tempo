@@ -10,11 +10,15 @@ function updateNote(notes: Notes, id: NoteId, change: (note: Note) => Note): Not
 
 export function notesReducer(notes: Notes, action: Action): Notes {
   switch (action.type) {
+    case 'notes/loaded':
+      return action.notes;
     case 'note/created':
       return [...notes, { id: action.id, rect: action.rect, text: '', z: topZ(notes) + 1 }];
     case 'note/rectChanged':
       return updateNote(notes, action.id, (note) => ({ ...note, rect: action.rect }));
     case 'note/edited':
+      // Same array when nothing changed, so closing an untouched editor does not save.
+      if (notes.find((note) => note.id === action.id)?.text === action.text) return notes;
       return updateNote(notes, action.id, (note) => ({ ...note, text: action.text }));
     case 'note/raised': {
       const top = topZ(notes);

@@ -86,4 +86,14 @@ describe('notesReducer', () => {
     const notes = withTwoNotes();
     expect(notesReducer(notes, { type: 'note/restored', note: find(notes, a) })).toBe(notes);
   });
+
+  it('replaces everything on load', () => {
+    const loaded = withTwoNotes();
+    expect(notesReducer([], { type: 'notes/loaded', notes: loaded })).toBe(loaded);
+  });
+
+  it('keeps the same array when the text is unchanged', () => {
+    const notes = withTwoNotes();
+    expect(notesReducer(notes, { type: 'note/edited', id: a, text: '' })).toBe(notes);
+  });
 });

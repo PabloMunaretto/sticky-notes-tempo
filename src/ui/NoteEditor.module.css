@@ -1,0 +1,16 @@
+.editor {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  font: inherit;
+  resize: none;
+  outline: 2px solid #2b6cb0;
+  cursor: text;
+  user-select: text;
+}

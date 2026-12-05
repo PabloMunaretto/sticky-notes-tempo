@@ -1,8 +1,10 @@
-import { useReducer } from 'react';
-import { notesReducer } from './notes/reducer';
+import { useNotes } from './notes/useNotes';
+import { createLocalStorageRepository } from './persistence/localStorageRepository';
 import { Board } from './ui/Board';
 
+const repository = createLocalStorageRepository(window.localStorage);
+
 export function App() {
-  const [notes, dispatch] = useReducer(notesReducer, []);
-  return <Board notes={notes} dispatch={dispatch} />;
+  const { notes, dispatch, ready } = useNotes(repository);
+  return ready ? <Board notes={notes} dispatch={dispatch} /> : null;
 }

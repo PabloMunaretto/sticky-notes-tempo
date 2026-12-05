@@ -21,4 +21,5 @@ export type Action =
   | { readonly type: 'note/edited'; readonly id: NoteId; readonly text: string }
   | { readonly type: 'note/raised'; readonly id: NoteId }
   | { readonly type: 'note/deleted'; readonly id: NoteId }
-  | { readonly type: 'note/restored'; readonly note: Note };
+  | { readonly type: 'note/restored'; readonly note: Note }
+  | { readonly type: 'notes/loaded'; readonly notes: Notes };
