@@ -1,3 +1,4 @@
+import { DEFAULT_COLOR } from './palette';
 import type { Action, Note, NoteId, Notes } from './types';
 
 function topZ(notes: Notes): number {
@@ -13,13 +14,19 @@ export function notesReducer(notes: Notes, action: Action): Notes {
     case 'notes/loaded':
       return action.notes;
     case 'note/created':
-      return [...notes, { id: action.id, rect: action.rect, text: '', z: topZ(notes) + 1 }];
+      return [
+        ...notes,
+        { id: action.id, rect: action.rect, text: '', color: DEFAULT_COLOR, z: topZ(notes) + 1 },
+      ];
     case 'note/rectChanged':
       return updateNote(notes, action.id, (note) => ({ ...note, rect: action.rect }));
     case 'note/edited':
       // Same array when nothing changed, so closing an untouched editor does not save.
       if (notes.find((note) => note.id === action.id)?.text === action.text) return notes;
       return updateNote(notes, action.id, (note) => ({ ...note, text: action.text }));
+    case 'note/recolored':
+      if (notes.find((note) => note.id === action.id)?.color === action.color) return notes;
+      return updateNote(notes, action.id, (note) => ({ ...note, color: action.color }));
     case 'note/raised': {
       const top = topZ(notes);
       const target = notes.find((note) => note.id === action.id);

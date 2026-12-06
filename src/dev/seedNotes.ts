@@ -1,3 +1,4 @@
+import { DEFAULT_COLOR, NOTE_COLORS } from '../notes/palette';
 import { toNoteId } from '../notes/types';
 import type { Notes } from '../notes/types';
 import type { NoteRepository } from '../persistence/noteRepository';
@@ -16,6 +17,7 @@ export function seedNotes(count: number): Notes {
       height: 70,
     },
     text: `Note ${String(index)}`,
+    color: NOTE_COLORS[index % NOTE_COLORS.length] ?? DEFAULT_COLOR,
     z: index,
   }));
 }

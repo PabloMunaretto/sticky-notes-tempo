@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { toNoteId } from '../notes/types';
-import type { Notes } from '../notes/types';
+import type { Note, Notes } from '../notes/types';
 import { createLocalStorageRepository, STORAGE_KEY } from './localStorageRepository';
 import type { KeyValueStore } from './localStorageRepository';
 import { parseStoredNotes } from './parseStoredNotes';
 
-const note = {
+const note: Note = {
   id: toNoteId('a'),
   rect: { x: 1, y: 2, width: 100, height: 80 },
   text: 'hi',
+  color: 'pink',
   z: 0,
 };
 
@@ -25,13 +26,26 @@ function fakeStore(initial?: string): KeyValueStore & { value: string | null } {
 
 describe('parseStoredNotes', () => {
   it('accepts a valid payload', () => {
-    expect(parseStoredNotes({ version: 1, notes: [note] })).toEqual([note]);
+    expect(parseStoredNotes({ version: 2, notes: [note] })).toEqual([note]);
+  });
+
+  it('loads version 1 notes as yellow', () => {
+    const legacy = { id: note.id, rect: note.rect, text: note.text, z: note.z };
+    expect(parseStoredNotes({ version: 1, notes: [legacy] })).toEqual([
+      { ...note, color: 'yellow' },
+    ]);
+  });
+
+  it('falls back to yellow for an unknown color', () => {
+    expect(parseStoredNotes({ version: 2, notes: [{ ...note, color: 'teal' }] })).toEqual([
+      { ...note, color: 'yellow' },
+    ]);
   });
 
   it('returns nothing for unknown shapes or versions', () => {
     expect(parseStoredNotes(null)).toEqual([]);
-    expect(parseStoredNotes({ version: 2, notes: [note] })).toEqual([]);
-    expect(parseStoredNotes({ version: 1, notes: 'x' })).toEqual([]);
+    expect(parseStoredNotes({ version: 3, notes: [note] })).toEqual([]);
+    expect(parseStoredNotes({ version: 2, notes: 'x' })).toEqual([]);
   });
 
   it('drops invalid and duplicate notes but keeps valid ones', () => {
@@ -68,7 +82,7 @@ describe('localStorage repository', () => {
   it('uses the documented key', async () => {
     const store = fakeStore();
     await createLocalStorageRepository(store).save([]);
-    expect(store.value).toContain('"version":1');
+    expect(store.value).toContain('"version":2');
     expect(STORAGE_KEY).toBe('sticky-notes');
   });
 });

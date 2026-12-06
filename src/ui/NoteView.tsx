@@ -5,6 +5,7 @@ import type { Handle } from '../lib/interaction/handles';
 import type { PressTarget } from '../lib/interaction/gestureMachine';
 import { countRender } from '../dev/perfProbe';
 import { LABEL_MAX_CHARS } from '../notes/constants';
+import { PALETTE } from '../notes/palette';
 import type { Note, NoteId } from '../notes/types';
 import styles from './NoteView.module.css';
 import { NoteEditor } from './NoteEditor';
@@ -59,7 +60,7 @@ export const NoteView = memo(function NoteView({
       aria-description="Press Enter to edit, Delete to remove"
       data-lifted={preview !== null}
       data-over-trash={overTrash}
-      style={{ ...rectStyle(rect), zIndex: note.z }}
+      style={{ ...rectStyle(rect), zIndex: note.z, background: PALETTE[note.color] }}
       onPointerDown={(event) => {
         onPress(event, { kind: 'note', id: note.id, rect: note.rect });
       }}

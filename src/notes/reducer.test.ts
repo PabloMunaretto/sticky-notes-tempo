@@ -26,6 +26,15 @@ function find(notes: Notes, id: Note['id']): Note {
 }
 
 describe('notesReducer', () => {
+  it('starts every note yellow and recolors one note', () => {
+    const notes = withTwoNotes();
+    expect(find(notes, a).color).toBe('yellow');
+    const next = notesReducer(notes, { type: 'note/recolored', id: a, color: 'pink' });
+    expect(find(next, a).color).toBe('pink');
+    expect(find(next, b).color).toBe('yellow');
+    expect(notesReducer(next, { type: 'note/recolored', id: a, color: 'pink' })).toBe(next);
+  });
+
   it('creates notes on top of each other, with empty text', () => {
     const notes = withTwoNotes();
     expect(notes.map((note) => [note.id, note.z, note.text])).toEqual([
