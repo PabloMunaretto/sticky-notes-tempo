@@ -136,3 +136,38 @@ test('shows the note count, the size while drawing and no handles while editing'
   await page.keyboard.press('Escape');
   await expect(page.locator('[data-handle]')).toHaveCount(8);
 });
+
+test('Escape cancels a resize', async ({ page }) => {
+  const note = await drawNote(page);
+  const before = await center(note);
+  const handle = await center(note.locator('[data-handle="se"]'));
+  await page.mouse.move(handle.x, handle.y);
+  await page.mouse.down();
+  await page.mouse.move(handle.x + 60, handle.y + 40, { steps: 5 });
+  await page.keyboard.press('Escape');
+  await page.mouse.up();
+  const after = await center(note);
+  expect(after.box.width).toBeCloseTo(before.box.width, 0);
+  expect(after.box.height).toBeCloseTo(before.box.height, 0);
+});
+
+test('a note dragged past every edge stays inside the board', async ({ page }) => {
+  const note = await drawNote(page);
+  const board = page.getByRole('banner').locator('xpath=following-sibling::div[1]');
+  const bounds = await center(board);
+  const start = await center(note);
+  for (const target of [
+    { x: -400, y: start.y },
+    { x: 3000, y: start.y },
+    { x: start.x, y: -400 },
+    { x: start.x, y: 3000 },
+  ]) {
+    const from = await center(note);
+    await dragTo(page, from, target);
+    const { box } = await center(note);
+    expect(box.x).toBeGreaterThanOrEqual(bounds.box.x - 1);
+    expect(box.y).toBeGreaterThanOrEqual(bounds.box.y - 1);
+    expect(box.x + box.width).toBeLessThanOrEqual(bounds.box.x + bounds.box.width + 1);
+    expect(box.y + box.height).toBeLessThanOrEqual(bounds.box.y + bounds.box.height + 1);
+  }
+});

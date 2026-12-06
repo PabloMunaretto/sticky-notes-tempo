@@ -7,7 +7,6 @@ export interface GestureConfig {
   readonly bounds: Size;
   readonly minSize: Size;
   readonly threshold: number;
-  // Null when the board has no drop target.
   readonly trash: Rect | null;
 }
 

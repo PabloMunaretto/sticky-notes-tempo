@@ -5,7 +5,7 @@ import { Board } from './ui/Board';
 import { TopBar } from './ui/TopBar';
 
 function createRepository() {
-  // `?seed=1000` swaps storage for generated notes; the branch is removed from production builds.
+  // Dev only: `?seed=1000` loads generated notes; the branch is stripped from production.
   const seed = import.meta.env.DEV ? Number(new URLSearchParams(location.search).get('seed')) : 0;
   return seed > 0 ? createSeedRepository(seed) : createLocalStorageRepository(window.localStorage);
 }

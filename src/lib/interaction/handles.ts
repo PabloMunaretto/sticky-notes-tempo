@@ -12,7 +12,6 @@ interface HandleSpec {
   readonly left: boolean;
 }
 
-// Resize math and rendering both read this table.
 export const HANDLES: Record<Handle, HandleSpec> = {
   n: { cursor: 'ns-resize', top: true, right: false, bottom: false, left: false },
   ne: { cursor: 'nesw-resize', top: true, right: true, bottom: false, left: false },

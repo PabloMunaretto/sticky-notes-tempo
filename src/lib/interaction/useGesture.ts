@@ -69,7 +69,7 @@ export function useGesture<Id>({
         if (latest) apply({ type: 'move', point: latest });
         latest = null;
       };
-      // Listeners go before the capture is released, or lostpointercapture would re-enter as a cancel.
+      // Remove listeners before releasing capture, or lostpointercapture re-enters as a cancel.
       const stop = () => {
         cancelAnimationFrame(frame);
         element.removeEventListener('pointermove', onMove);

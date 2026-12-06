@@ -30,7 +30,6 @@ export function notesReducer(notes: Notes, action: Action): Notes {
     case 'note/raised': {
       const top = topZ(notes);
       const target = notes.find((note) => note.id === action.id);
-      // Returning the same array lets React skip a render when nothing would change.
       if (!target || target.z === top) return notes;
       return updateNote(notes, action.id, (note) => ({ ...note, z: top + 1 }));
     }

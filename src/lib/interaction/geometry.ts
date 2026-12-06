@@ -14,7 +14,6 @@ export interface Size {
 
 export interface Rect extends Point, Size {}
 
-// When max < min the lower bound wins.
 export function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(value, max));
 }

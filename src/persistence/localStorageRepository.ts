@@ -9,7 +9,6 @@ export const STORAGE_KEY = 'sticky-notes';
 
 export function createLocalStorageRepository(store: KeyValueStore): NoteRepository {
   return {
-    // The port is async so a REST adapter can replace this one without touching callers.
     load() {
       try {
         const raw = store.getItem(STORAGE_KEY);

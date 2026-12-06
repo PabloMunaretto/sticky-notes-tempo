@@ -80,7 +80,7 @@ export function Board({ notes, dispatch }: BoardProps) {
 
   const pressNote = useCallback(
     (event: ReactPointerEvent<HTMLElement>, target: PressTarget<NoteId>) => {
-      // Raise only when the press actually started a gesture (not a right click or a second pointer).
+      // Right clicks and second pointers start no gesture, so they must not raise.
       if (press(event, target) && target.kind !== 'board') {
         dispatch({ type: 'note/raised', id: target.id });
         setSelectedId(target.id);
