@@ -66,6 +66,7 @@ export const NoteView = memo(function NoteView({
       aria-description="Press Enter to edit, Delete to remove"
       data-lifted={preview !== null}
       data-over-trash={overTrash}
+      aria-current={selected}
       data-selected={selected}
       data-fresh={fresh}
       style={{ ...rectStyle(rect), zIndex: note.z, background: PALETTE[note.color] }}

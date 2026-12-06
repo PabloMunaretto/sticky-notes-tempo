@@ -47,7 +47,7 @@ The `perf` Playwright project runs on a build with the dev-only probe (`pnpm bui
 
 ## Notes on size and speed
 
-- Production bundle: about 222 KB JavaScript (69 KB gzipped) plus 2 KB CSS; `pnpm size` fails if it grows past the budgets (250 KB, 78 KB gzipped, 8 KB CSS).
+- Production bundle: about 228 KB JavaScript (71 KB gzipped) plus 5 KB CSS; `pnpm size` fails if it grows past the budgets (250 KB, 78 KB gzipped, 8 KB CSS).
 - Runtime dependencies are only `react` and `react-dom` (enforced by `pnpm deps:check`).
 - With `pnpm dev`, open `/?seed=1000` to load 1,000 overlapping notes (dev builds only). See `ARCHITECTURE.md` for measurements.
 

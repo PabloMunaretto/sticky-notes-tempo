@@ -116,7 +116,7 @@ test('Escape discards the edit', async ({ page }) => {
 test('new notes are yellow and can be recolored, also after a reload', async ({ page }) => {
   const note = await drawNote(page);
   await expect(note).toHaveCSS('background-color', 'rgb(255, 243, 168)');
-  await page.getByRole('radio', { name: 'pink' }).click();
+  await page.getByRole('button', { name: 'pink' }).click();
   await expect(note).toHaveCSS('background-color', 'rgb(255, 214, 224)');
   await page.reload();
   await expect(page.getByRole('group').first()).toHaveCSS('background-color', 'rgb(255, 214, 224)');
@@ -153,7 +153,7 @@ test('Escape cancels a resize', async ({ page }) => {
 
 test('a note dragged past every edge stays inside the board', async ({ page }) => {
   const note = await drawNote(page);
-  const board = page.getByRole('banner').locator('xpath=following-sibling::div[1]');
+  const board = page.getByTestId('board');
   const bounds = await center(board);
   const start = await center(note);
   for (const target of [

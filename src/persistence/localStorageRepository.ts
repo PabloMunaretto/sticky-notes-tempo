@@ -23,7 +23,9 @@ export function createLocalStorageRepository(store: KeyValueStore): NoteReposito
         if (import.meta.env.DEV) countStorageWrite();
         return Promise.resolve();
       } catch (error) {
-        return Promise.reject(error instanceof Error ? error : new Error('Save failed'));
+        return Promise.reject(
+          error instanceof Error ? error : new Error('Save failed', { cause: error }),
+        );
       }
     },
   };

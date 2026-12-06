@@ -15,15 +15,9 @@ export function TopBar({ count, saveFailed }: TopBarProps) {
       <span className={styles['hint']}>
         Drag on the board to create · Double-click to edit · Drag to the trash to delete
       </span>
-      {saveFailed ? (
-        <span role="alert" className={styles['failed']}>
-          Could not save changes
-        </span>
-      ) : (
-        <span role="status" className={styles['saved']}>
-          Saved
-        </span>
-      )}
+      <span role="status" className={saveFailed ? styles['failed'] : styles['saved']}>
+        {saveFailed ? 'Could not save changes' : 'Auto-saved'}
+      </span>
     </header>
   );
 }

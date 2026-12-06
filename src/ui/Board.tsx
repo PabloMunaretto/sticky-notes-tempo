@@ -3,7 +3,13 @@ import type { CSSProperties, Dispatch, PointerEvent as ReactPointerEvent } from 
 import type { Rect } from '../lib/interaction/geometry';
 import type { Gesture, PressTarget } from '../lib/interaction/gestureMachine';
 import { useGesture } from '../lib/interaction/useGesture';
-import { DRAG_THRESHOLD_PX, MIN_NOTE_SIZE } from '../notes/constants';
+import {
+  DRAG_THRESHOLD_PX,
+  MIN_NOTE_SIZE,
+  PICKER_GAP,
+  PICKER_HEIGHT,
+  SIZE_LABEL_OFFSET,
+} from '../notes/constants';
 import { toNoteId } from '../notes/types';
 import type { NoteColor } from '../notes/palette';
 import type { Action, Note, NoteId, Notes } from '../notes/types';
@@ -24,10 +30,7 @@ function activeGesture(gesture: Gesture<NoteId>, id: NoteId) {
   return isNoteGesture && gesture.id === id ? gesture : null;
 }
 
-const PICKER_HEIGHT = 40;
-const PICKER_GAP = 8;
-
-// Above the note, or below it when there is no room at the top of the board.
+// Keeps the picker inside the board: below the note when there is no room above.
 function pickerPosition(rect: Rect): CSSProperties {
   const above = rect.y - PICKER_HEIGHT - PICKER_GAP;
   return { left: rect.x, top: above >= PICKER_GAP ? above : rect.y + rect.height + PICKER_GAP };
@@ -120,7 +123,7 @@ export function Board({ notes, dispatch }: BoardProps) {
     gesture.kind === 'creating' || gesture.kind === 'resizing' ? gesture.preview : null;
 
   return (
-    <div className={styles['board']} data-gesture={gesture.kind}>
+    <div data-testid="board" className={styles['board']} data-gesture={gesture.kind}>
       <div
         ref={boardRef}
         className={styles['layer']}
@@ -158,7 +161,7 @@ export function Board({ notes, dispatch }: BoardProps) {
           <div
             className={styles['size']}
             style={{
-              transform: `translate(${String(sizing.x + sizing.width + 8)}px, ${String(sizing.y + sizing.height + 8)}px)`,
+              transform: `translate(${String(sizing.x + sizing.width + SIZE_LABEL_OFFSET)}px, ${String(sizing.y + sizing.height + SIZE_LABEL_OFFSET)}px)`,
             }}
           >
             {Math.round(sizing.width)} x {Math.round(sizing.height)}
