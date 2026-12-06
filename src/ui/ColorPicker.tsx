@@ -11,7 +11,7 @@ interface ColorPickerProps {
 
 export function ColorPicker({ value, style, onPick }: ColorPickerProps) {
   return (
-    <div role="group" aria-label="Note color" className={styles['picker']} style={style}>
+    <div role="toolbar" aria-label="Note color" className={styles['picker']} style={style}>
       {NOTE_COLORS.map((color) => (
         <button
           key={color}
