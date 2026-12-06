@@ -1,5 +1,5 @@
 import { createSeedRepository } from './dev/seedNotes';
-import { useNotes } from './notes/useNotes';
+import { useNotes } from './useNotes';
 import { createLocalStorageRepository } from './persistence/localStorageRepository';
 import { Board } from './ui/Board';
 

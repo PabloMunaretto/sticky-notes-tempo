@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { toBoardPoint, toClientPoint } from './geometry';
 import { IDLE, transition } from './gestureMachine';
 import type {
   Gesture,
@@ -21,6 +22,9 @@ const noteRect = { x: 100, y: 100, width: 120, height: 90 };
 const note = { kind: 'note', id: 'n1', rect: noteRect } as const;
 const handle = { kind: 'handle', id: 'n1', rect: noteRect, handle: 'se' } as const;
 
+const at = (x: number, y: number) =>
+  toBoardPoint(toClientPoint({ clientX: x, clientY: y }), { x: 0, y: 0 });
+
 function run(events: readonly GestureEvent<Id>[]) {
   let gesture: Gesture<Id> = IDLE;
   let outcome: Outcome<Id> | null = null;
@@ -33,9 +37,9 @@ function run(events: readonly GestureEvent<Id>[]) {
 }
 
 const press = (x: number, y: number, target: PressTarget<Id>) =>
-  ({ type: 'press', point: { x, y }, target }) as const;
-const move = (x: number, y: number) => ({ type: 'move', point: { x, y } }) as const;
-const release = (x: number, y: number) => ({ type: 'release', point: { x, y } }) as const;
+  ({ type: 'press', point: at(x, y), target }) as const;
+const move = (x: number, y: number) => ({ type: 'move', point: at(x, y) }) as const;
+const release = (x: number, y: number) => ({ type: 'release', point: at(x, y) }) as const;
 const cancel = { type: 'cancel' } as const;
 
 describe('click versus drag', () => {

@@ -1,7 +1,7 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
-import type { NoteRepository } from '../persistence/noteRepository';
-import { notesReducer } from './reducer';
-import type { Notes } from './types';
+import type { NoteRepository } from './persistence/noteRepository';
+import { notesReducer } from './notes/reducer';
+import type { Notes } from './notes/types';
 
 export function useNotes(repository: NoteRepository) {
   const [notes, dispatch] = useReducer(notesReducer, []);

@@ -40,7 +40,7 @@ React + TypeScript (strict), Vite, pnpm. Desktop only, minimum 1024x768. Latest 
   - `src/lib/interaction/`: generic engine (geometry, handle table, gesture state machine, `useGesture`). No imports from `notes/` or `ui/`.
   - `src/notes/`: types, constants, reducer. No React imports.
   - `src/persistence/`: async `NoteRepository` port, localStorage adapter, storage parser.
-  - `src/ui/`: components. `App.tsx` and `main.tsx` are the composition root.
+  - `src/ui/`: components. `App.tsx`, `useNotes.ts` and `main.tsx` are the composition root. ESLint (`no-restricted-imports`) enforces these directions.
 - Gesture state is a discriminated union. Handle every case exhaustively (the `switch-exhaustiveness-check` lint rule enforces it).
 - During a gesture update a ref or local preview and use `transform`. Write to the store once, on release. Cancel (Escape, pointercancel, lost capture) never commits.
 - One definition per shared rule: clamp, minimum size, handle table. Prefer data tables to repeated switches.

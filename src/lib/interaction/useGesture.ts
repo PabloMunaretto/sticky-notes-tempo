@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent, RefObject } from 'react';
-import type { Point, Size } from './geometry';
+import { toBoardPoint, toClientPoint } from './geometry';
+import type { BoardPoint, Size } from './geometry';
 import { IDLE, transition } from './gestureMachine';
 import type { Gesture, GestureConfig, GestureEvent, Outcome, PressTarget } from './gestureMachine';
 
@@ -49,15 +50,13 @@ export function useGesture<Id>({
             }
           : null,
       };
-      const toBoard = (e: { clientX: number; clientY: number }): Point => ({
-        x: e.clientX - box.left,
-        y: e.clientY - box.top,
-      });
+      const toBoard = (e: { clientX: number; clientY: number }) =>
+        toBoardPoint(toClientPoint(e), box);
       const element = event.currentTarget;
       const { pointerId } = event;
       let current: Gesture<Id> = IDLE;
       let frame = 0;
-      let latest: Point | null = null;
+      let latest: BoardPoint | null = null;
 
       const apply = (gestureEvent: GestureEvent<Id>) => {
         const next = transition(current, gestureEvent, config);

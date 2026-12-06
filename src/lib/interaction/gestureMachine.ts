@@ -1,5 +1,5 @@
 import { containsPoint, moveRect, rectFromPoints } from './geometry';
-import type { Point, Rect, Size } from './geometry';
+import type { BoardPoint, Point, Rect, Size } from './geometry';
 import { resizeRect } from './handles';
 import type { Handle } from './handles';
 
@@ -38,9 +38,9 @@ export type Gesture<Id> =
     };
 
 export type GestureEvent<Id> =
-  | { readonly type: 'press'; readonly point: Point; readonly target: PressTarget<Id> }
-  | { readonly type: 'move'; readonly point: Point }
-  | { readonly type: 'release'; readonly point: Point }
+  | { readonly type: 'press'; readonly point: BoardPoint; readonly target: PressTarget<Id> }
+  | { readonly type: 'move'; readonly point: BoardPoint }
+  | { readonly type: 'release'; readonly point: BoardPoint }
   | { readonly type: 'cancel' };
 
 export type Outcome<Id> =

@@ -3,6 +3,10 @@ export interface Point {
   readonly y: number;
 }
 
+// Client and board coordinates differ by the board's offset; the brand stops them being mixed.
+export type ClientPoint = Point & { readonly space: 'client' };
+export type BoardPoint = Point & { readonly space: 'board' };
+
 export interface Size {
   readonly width: number;
   readonly height: number;
@@ -53,4 +57,12 @@ export function containsPoint(rect: Rect, point: Point): boolean {
     point.y >= rect.y &&
     point.y <= rect.y + rect.height
   );
+}
+
+export function toClientPoint(event: { clientX: number; clientY: number }): ClientPoint {
+  return { x: event.clientX, y: event.clientY } as ClientPoint;
+}
+
+export function toBoardPoint(client: ClientPoint, boardRect: Point): BoardPoint {
+  return { x: client.x - boardRect.x, y: client.y - boardRect.y } as BoardPoint;
 }

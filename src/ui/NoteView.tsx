@@ -3,6 +3,7 @@ import type { KeyboardEvent, PointerEvent as ReactPointerEvent } from 'react';
 import type { Rect } from '../lib/interaction/geometry';
 import type { Handle } from '../lib/interaction/handles';
 import type { PressTarget } from '../lib/interaction/gestureMachine';
+import { LABEL_MAX_CHARS } from '../notes/constants';
 import type { Note, NoteId } from '../notes/types';
 import styles from './NoteView.module.css';
 import { NoteEditor } from './NoteEditor';
@@ -52,7 +53,7 @@ export const NoteView = memo(function NoteView({
       className={styles['note']}
       role="group"
       tabIndex={0}
-      aria-label={note.text === '' ? 'Empty note' : `Note: ${note.text.slice(0, 80)}`}
+      aria-label={note.text === '' ? 'Empty note' : `Note: ${note.text.slice(0, LABEL_MAX_CHARS)}`}
       aria-description="Press Enter to edit, Delete to remove"
       data-lifted={preview !== null}
       data-over-trash={overTrash}

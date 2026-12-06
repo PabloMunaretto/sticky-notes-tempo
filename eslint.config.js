@@ -4,6 +4,18 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
+function layer(glob, forbidden) {
+  return {
+    files: [glob],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { patterns: [{ group: forbidden, message: `Not allowed in ${glob}` }] },
+      ],
+    },
+  };
+}
+
 export default defineConfig(
   { ignores: ['dist', 'coverage', 'playwright-report', 'test-results'] },
   js.configs.recommended,
@@ -21,6 +33,10 @@ export default defineConfig(
       '@typescript-eslint/no-non-null-assertion': 'error',
     },
   },
+  // Layering: the domain is pure, the engine knows no app code, the UI never touches storage.
+  layer('src/notes/**', ['react', 'react-dom', '**/ui/**', '**/persistence/**']),
+  layer('src/lib/**', ['**/notes/**', '**/ui/**', '**/persistence/**']),
+  layer('src/ui/**', ['**/persistence/**']),
   {
     files: ['**/*.{js,mjs}'],
     extends: [tseslint.configs.disableTypeChecked],
