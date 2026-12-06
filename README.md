@@ -16,6 +16,14 @@ A single-page sticky-notes board built with React 19 and strict TypeScript. No s
 
 Desktop only, minimum 1024x768. Latest Chrome, Edge and Firefox.
 
+## Approach and assumptions
+
+- The brief asks for create, move, resize and delete-to-trash; all four are implemented, plus text editing, bring to front, colors and `localStorage` persistence behind an async repository (the mocked-REST bonus is one adapter away). `ARCHITECTURE.md` explains the design and the deliberate shortcuts.
+- The board is the whole window below the top bar; notes are positioned in pixels and clamped to it. Desktop only, minimum 1024x768.
+- Deleting is a drag onto the trash zone (or the Delete key on a focused note) with a 5 second undo; one undo slot is kept.
+- Colors are an addition beyond the brief: every note starts yellow and one color per note is enough.
+- The unit tests and `pnpm check` run anywhere with Node. The browser tests (`pnpm e2e`) need Chrome, Edge and Firefox installed.
+
 ## Requirements
 
 Node.js 22 or newer and pnpm 12 (`corepack enable` is enough).
