@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import type { PerfSnapshot } from '../src/dev/perfProbe';
 
-// Frame p95 has slack over 16.7 ms for timing noise. Mounting 1,000 notes took 267 ms on the author's machine.
+// Frame p95 has slack over 16.7 ms for timing noise; mount time is a ceiling for a mid-range laptop.
 const BUDGET = {
   frameP95Ms: 20,
   longTasks: 0,
