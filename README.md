@@ -7,10 +7,10 @@ A single-page sticky-notes board built with React 19 and strict TypeScript. No s
 - **Create**: drag on the empty board to draw a note at that position and size (minimum 80x60).
 - **Move**: drag a note. It is clamped to the board.
 - **Resize**: drag any of the 8 handles that appear on hover.
-- **Delete**: drag a note onto the trash zone. Undo from the toast or with Ctrl/Cmd+Z for 5 seconds.
+- **Delete**: drag a note onto the trash zone, or focus it and press Delete. Undo from the toast or with Ctrl/Cmd+Z for 5 seconds.
 - **Cancel**: Esc (or losing the pointer) aborts a drag and restores the note.
 - **Bring to front**: pressing a note raises it.
-- **Edit text**: double-click, or focus a note and press Enter. Esc or clicking away saves.
+- **Edit text**: a new note opens for typing; otherwise double-click, or focus a note and press Enter. Esc or clicking away saves.
 - **Persistence**: notes are saved to `localStorage` through an async repository.
 
 Desktop only, minimum 1024x768. Latest Chrome, Edge and Firefox.

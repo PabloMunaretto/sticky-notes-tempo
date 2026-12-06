@@ -28,6 +28,9 @@ export function ResizeHandles({ onPress }: ResizeHandlesProps) {
       className={styles['handle']}
       data-handle={handle}
       style={placement(handle)}
+      onDoubleClick={(event) => {
+        event.stopPropagation();
+      }}
       onPointerDown={(event) => {
         // Handles sit inside the note: without this the press would also start a move.
         event.stopPropagation();

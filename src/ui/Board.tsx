@@ -28,6 +28,15 @@ export function Board({ notes, dispatch }: BoardProps) {
   // Shortcut: one undo slot; a second delete replaces the first. Upgrade: keep a stack.
   const [lastDeleted, setLastDeleted] = useState<Note | null>(null);
 
+  const deleteNote = useCallback(
+    (note: Note | undefined) => {
+      if (!note) return;
+      setLastDeleted(note);
+      dispatch({ type: 'note/deleted', id: note.id });
+    },
+    [dispatch],
+  );
+
   const { gesture, press } = useGesture<NoteId>({
     boardRef,
     trashRef,
@@ -35,16 +44,18 @@ export function Board({ notes, dispatch }: BoardProps) {
     threshold: DRAG_THRESHOLD_PX,
     onOutcome: (outcome) => {
       switch (outcome.kind) {
-        case 'created':
-          dispatch({ type: 'note/created', id: toNoteId(crypto.randomUUID()), rect: outcome.rect });
+        case 'created': {
+          const id = toNoteId(crypto.randomUUID());
+          dispatch({ type: 'note/created', id, rect: outcome.rect });
+          setEditingId(id);
           break;
+        }
         case 'moved':
         case 'resized':
           dispatch({ type: 'note/rectChanged', id: outcome.id, rect: outcome.rect });
           break;
         case 'deleted':
-          setLastDeleted(notes.find((note) => note.id === outcome.id) ?? null);
-          dispatch({ type: 'note/deleted', id: outcome.id });
+          deleteNote(notes.find((note) => note.id === outcome.id));
           break;
       }
     },
@@ -99,6 +110,7 @@ export function Board({ notes, dispatch }: BoardProps) {
               onPress={pressNote}
               onEdit={startEditing}
               onCommit={commitText}
+              onDelete={deleteNote}
             />
           );
         })}

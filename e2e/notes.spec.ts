@@ -17,6 +17,9 @@ async function center(locator: Locator) {
 
 async function drawNote(page: Page) {
   await dragTo(page, { x: 200, y: 150 }, { x: 360, y: 250 });
+  // A new note opens its editor; Esc closes it so the note can be dragged.
+  await expect(page.getByRole('textbox', { name: 'Note text' })).toBeFocused();
+  await page.keyboard.press('Escape');
   return page.getByRole('group').first();
 }
 
@@ -91,4 +94,13 @@ test('edits text and keeps notes after a reload', async ({ page }) => {
     .toContain('Hello Tempo');
   await page.reload();
   await expect(page.getByRole('group').first()).toContainText('Hello Tempo');
+});
+
+test('deletes a focused note with the keyboard and undoes', async ({ page }) => {
+  const note = await drawNote(page);
+  await expect(note).toBeFocused();
+  await page.keyboard.press('Delete');
+  await expect(page.getByRole('group')).toHaveCount(0);
+  await page.keyboard.press('Control+z');
+  await expect(page.getByRole('group')).toHaveCount(1);
 });

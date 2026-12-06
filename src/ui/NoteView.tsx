@@ -17,6 +17,7 @@ interface NoteViewProps {
   readonly onPress: (event: ReactPointerEvent<HTMLElement>, target: PressTarget<NoteId>) => void;
   readonly onEdit: (id: NoteId) => void;
   readonly onCommit: (id: NoteId, text: string) => void;
+  readonly onDelete: (note: Note) => void;
 }
 
 export const NoteView = memo(function NoteView({
@@ -27,6 +28,7 @@ export const NoteView = memo(function NoteView({
   onPress,
   onEdit,
   onCommit,
+  onDelete,
 }: NoteViewProps) {
   const noteRef = useRef<HTMLDivElement>(null);
   const rect = preview ?? note.rect;
@@ -34,9 +36,13 @@ export const NoteView = memo(function NoteView({
     onPress(event, { kind: 'handle', id: note.id, rect: note.rect, handle });
   };
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    if (event.key === 'Enter' && event.target === event.currentTarget) {
+    if (event.target !== event.currentTarget) return;
+    if (event.key === 'Enter') {
       event.preventDefault();
       onEdit(note.id);
+    } else if (event.key === 'Delete' || event.key === 'Backspace') {
+      event.preventDefault();
+      onDelete(note);
     }
   };
 
@@ -47,7 +53,7 @@ export const NoteView = memo(function NoteView({
       role="group"
       tabIndex={0}
       aria-label={note.text === '' ? 'Empty note' : `Note: ${note.text.slice(0, 80)}`}
-      aria-description="Press Enter to edit"
+      aria-description="Press Enter to edit, Delete to remove"
       data-lifted={preview !== null}
       data-over-trash={overTrash}
       style={{ ...rectStyle(rect), zIndex: note.z }}
