@@ -17,7 +17,7 @@ function layer(glob, forbidden) {
 }
 
 export default defineConfig(
-  { ignores: ['dist', 'coverage', 'playwright-report', 'test-results'] },
+  { ignores: ['dist', 'dist-perf', 'coverage', 'playwright-report', 'test-results'] },
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,
   tseslint.configs.stylisticTypeChecked,

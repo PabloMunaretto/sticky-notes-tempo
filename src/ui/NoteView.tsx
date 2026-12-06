@@ -3,6 +3,7 @@ import type { KeyboardEvent, PointerEvent as ReactPointerEvent } from 'react';
 import type { Rect } from '../lib/interaction/geometry';
 import type { Handle } from '../lib/interaction/handles';
 import type { PressTarget } from '../lib/interaction/gestureMachine';
+import { countRender } from '../dev/perfProbe';
 import { LABEL_MAX_CHARS } from '../notes/constants';
 import type { Note, NoteId } from '../notes/types';
 import styles from './NoteView.module.css';
@@ -31,6 +32,7 @@ export const NoteView = memo(function NoteView({
   onCommit,
   onDelete,
 }: NoteViewProps) {
+  if (import.meta.env.DEV) countRender(note.id);
   const noteRef = useRef<HTMLDivElement>(null);
   const rect = preview ?? note.rect;
   const pressHandle = (event: ReactPointerEvent<HTMLElement>, handle: Handle) => {

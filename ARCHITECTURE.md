@@ -17,4 +17,6 @@ Persistence and editing follow the same rule of keeping hot paths cheap. The tex
 
 - 56 unit tests cover the reducer, geometry, handles, the gesture machine and persistence (parser and repository with an injected storage fake).
 - Playwright specs in `e2e/` cover create, move, resize, trash with undo, Esc cancel, edit, discard and reload at 1024x768.
+- Cost of the two hot paths, measured in `src/dev/cost.test.ts` (Node, on the author's machine): a `note/rectChanged` reduce over 1,000 notes takes about 0.01 ms and a repository save about 0.3 ms.
+- `e2e/perf.spec.ts` asserts the render, frame, long-task, storage-write and listener budgets against the probe build. It needs Chrome, so it has to be run with `pnpm e2e`.
 - Performance: a production build with 1,000 seeded notes was driven in desktop Chrome; the Event Timing API reported no `pointermove` event slower than 16 ms during drags. The only long frame was the initial mount of 1,000 notes (about 170 ms). This was measured with automated drags, not a full profiler session.

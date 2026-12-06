@@ -42,9 +42,11 @@ pnpm exec playwright install firefox   # Chrome and Edge must be installed on th
 pnpm e2e
 ```
 
+The `perf` Playwright project runs on a build with the dev-only probe (`pnpm build:perf`) and checks render counts, frame times, long tasks, storage writes and listener leaks with 1,000 notes.
+
 ## Notes on size and speed
 
-- Production bundle: about 227 KB JavaScript (71 KB gzipped) plus 2 KB CSS.
+- Production bundle: about 222 KB JavaScript (69 KB gzipped) plus 2 KB CSS; `pnpm size` fails if it grows past the budgets (250 KB, 78 KB gzipped, 8 KB CSS).
 - Runtime dependencies are only `react` and `react-dom` (enforced by `pnpm deps:check`).
 - With `pnpm dev`, open `/?seed=1000` to load 1,000 overlapping notes (dev builds only). See `ARCHITECTURE.md` for measurements.
 

@@ -1,3 +1,4 @@
+import { countStorageWrite } from '../dev/perfProbe';
 import type { Notes } from '../notes/types';
 import type { NoteRepository } from './noteRepository';
 import { parseStoredNotes, STORAGE_VERSION } from './parseStoredNotes';
@@ -20,6 +21,7 @@ export function createLocalStorageRepository(store: KeyValueStore): NoteReposito
     save(notes: Notes) {
       try {
         store.setItem(STORAGE_KEY, JSON.stringify({ version: STORAGE_VERSION, notes }));
+        if (import.meta.env.DEV) countStorageWrite();
         return Promise.resolve();
       } catch (error) {
         return Promise.reject(error instanceof Error ? error : new Error('Save failed'));
