@@ -14,8 +14,12 @@ export default defineConfig({
   reporter: 'list',
   use: { viewport },
   webServer: [
-    server('pnpm build && pnpm preview', 4173),
-    server('pnpm build:perf && pnpm exec vite preview --outDir dist-perf', 4174),
+    // Both servers start together and share one project, so Vite's command lock is bypassed.
+    server('pnpm build --bypass-lock && pnpm preview --bypass-lock', 4173),
+    server(
+      'pnpm build:perf --bypass-lock && pnpm exec vite preview --bypass-lock --outDir dist-perf',
+      4174,
+    ),
   ],
   projects: [
     {
