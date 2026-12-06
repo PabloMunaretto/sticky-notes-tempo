@@ -1,0 +1,94 @@
+import { expect, test } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
+
+async function dragTo(page: Page, from: { x: number; y: number }, to: { x: number; y: number }) {
+  await page.mouse.move(from.x, from.y);
+  await page.mouse.down();
+  await page.mouse.move((from.x + to.x) / 2, (from.y + to.y) / 2, { steps: 4 });
+  await page.mouse.move(to.x, to.y, { steps: 4 });
+  await page.mouse.up();
+}
+
+async function center(locator: Locator) {
+  const box = await locator.boundingBox();
+  if (!box) throw new Error('element not visible');
+  return { x: box.x + box.width / 2, y: box.y + box.height / 2, box };
+}
+
+async function drawNote(page: Page) {
+  await dragTo(page, { x: 200, y: 150 }, { x: 360, y: 250 });
+  return page.getByRole('group').first();
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => {
+    localStorage.clear();
+  });
+  await page.reload();
+});
+
+test('creates a note by dragging on the empty board', async ({ page }) => {
+  const note = await drawNote(page);
+  const { box } = await center(note);
+  expect(box.width).toBe(160);
+  expect(box.height).toBe(100);
+});
+
+test('moves a note by dragging it', async ({ page }) => {
+  const note = await drawNote(page);
+  const before = await center(note);
+  await dragTo(page, before, { x: before.x + 100, y: before.y + 60 });
+  const after = await center(note);
+  expect(after.box.x - before.box.x).toBeCloseTo(100, 0);
+  expect(after.box.y - before.box.y).toBeCloseTo(60, 0);
+});
+
+test('resizes a note from its south-east handle', async ({ page }) => {
+  const note = await drawNote(page);
+  const before = await center(note);
+  const handle = await center(note.locator('[data-handle="se"]'));
+  await dragTo(page, handle, { x: handle.x + 40, y: handle.y + 30 });
+  const after = await center(note);
+  expect(after.box.width - before.box.width).toBeCloseTo(40, 0);
+  expect(after.box.height - before.box.height).toBeCloseTo(30, 0);
+});
+
+test('deletes by dragging to the trash and undoes', async ({ page }) => {
+  const note = await drawNote(page);
+  const from = await center(note);
+  const trash = await center(page.getByText('Trash', { exact: true }));
+  await dragTo(page, from, trash);
+  await expect(page.getByRole('group')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(page.getByRole('group')).toHaveCount(1);
+});
+
+test('Escape cancels a drag', async ({ page }) => {
+  const note = await drawNote(page);
+  const before = await center(note);
+  await page.mouse.move(before.x, before.y);
+  await page.mouse.down();
+  await page.mouse.move(before.x + 120, before.y + 80, { steps: 5 });
+  await expect(note).toHaveAttribute('data-lifted', 'true');
+  await page.keyboard.press('Escape');
+  await page.mouse.up();
+  const after = await center(note);
+  expect(after.box.x).toBeCloseTo(before.box.x, 0);
+  expect(after.box.y).toBeCloseTo(before.box.y, 0);
+  await expect(page.getByRole('group')).toHaveCount(1);
+});
+
+test('edits text and keeps notes after a reload', async ({ page }) => {
+  const note = await drawNote(page);
+  await note.dblclick();
+  await expect(note.getByRole('textbox', { name: 'Note text' })).toBeFocused();
+  await page.keyboard.type('Hello Tempo');
+  await page.keyboard.press('Escape');
+  await expect(note).toContainText('Hello Tempo');
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('sticky-notes')))
+    .toContain('Hello Tempo');
+  await page.reload();
+  await expect(page.getByRole('group').first()).toContainText('Hello Tempo');
+});

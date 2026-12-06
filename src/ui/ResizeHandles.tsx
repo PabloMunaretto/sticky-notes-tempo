@@ -26,7 +26,7 @@ export function ResizeHandles({ onPress }: ResizeHandlesProps) {
     <div
       key={handle}
       className={styles['handle']}
-      data-handle
+      data-handle={handle}
       style={placement(handle)}
       onPointerDown={(event) => {
         // Handles sit inside the note: without this the press would also start a move.
