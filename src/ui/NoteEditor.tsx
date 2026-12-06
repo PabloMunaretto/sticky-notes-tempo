@@ -1,21 +1,25 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import styles from './NoteEditor.module.css';
 
 interface NoteEditorProps {
   readonly text: string;
   readonly onFinish: (text: string) => void;
-  readonly onEscape: () => void;
+  readonly onLeave: () => void;
 }
 
-export function NoteEditor({ text, onFinish, onEscape }: NoteEditorProps) {
+export function NoteEditor({ text, onFinish, onLeave }: NoteEditorProps) {
   // The draft stays local so typing does not re-render the board or rewrite storage.
   const [draft, setDraft] = useState(text);
+  const discarding = useRef(false);
 
   const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    // Leaving moves focus back to the note; the resulting blur finishes the edit.
     if (event.key === 'Escape') {
-      // Moving focus back to the note blurs the editor, which commits the draft.
-      onEscape();
+      discarding.current = true;
+      onLeave();
+    } else if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+      onLeave();
     }
   };
 
@@ -32,7 +36,7 @@ export function NoteEditor({ text, onFinish, onEscape }: NoteEditorProps) {
         setDraft(event.target.value);
       }}
       onBlur={() => {
-        onFinish(draft);
+        onFinish(discarding.current ? text : draft);
       }}
       onKeyDown={onKeyDown}
       onPointerDown={(event) => {

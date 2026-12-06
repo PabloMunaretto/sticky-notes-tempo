@@ -17,7 +17,7 @@ async function center(locator: Locator) {
 
 async function drawNote(page: Page) {
   await dragTo(page, { x: 200, y: 150 }, { x: 360, y: 250 });
-  // A new note opens its editor; Esc closes it so the note can be dragged.
+  // A new note opens its editor; Esc closes it (empty, so nothing is lost) and the note can be dragged.
   await expect(page.getByRole('textbox', { name: 'Note text' })).toBeFocused();
   await page.keyboard.press('Escape');
   return page.getByRole('group').first();
@@ -87,7 +87,7 @@ test('edits text and keeps notes after a reload', async ({ page }) => {
   await note.dblclick();
   await expect(note.getByRole('textbox', { name: 'Note text' })).toBeFocused();
   await page.keyboard.type('Hello Tempo');
-  await page.keyboard.press('Escape');
+  await page.keyboard.press('Control+Enter');
   await expect(note).toContainText('Hello Tempo');
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem('sticky-notes')))
@@ -103,4 +103,12 @@ test('deletes a focused note with the keyboard and undoes', async ({ page }) => 
   await expect(page.getByRole('group')).toHaveCount(0);
   await page.keyboard.press('Control+z');
   await expect(page.getByRole('group')).toHaveCount(1);
+});
+
+test('Escape discards the edit', async ({ page }) => {
+  const note = await drawNote(page);
+  await note.dblclick();
+  await page.keyboard.type('Discard me');
+  await page.keyboard.press('Escape');
+  await expect(note).not.toContainText('Discard me');
 });

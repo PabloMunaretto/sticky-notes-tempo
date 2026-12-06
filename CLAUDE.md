@@ -36,12 +36,12 @@ React + TypeScript (strict), Vite, pnpm. Desktop only, minimum 1024x768. Latest 
 - Runtime dependencies: `react` and `react-dom` only. Ask before adding any dependency.
 - No drag-and-drop, UI-component or state libraries. Use Pointer Events with `setPointerCapture`.
 - TypeScript strict. No `any`, no `!`. `as` only in branded-type constructors and the storage parser.
-- Dependency direction: ui -> notes, lib. data -> notes. lib and notes never import from ui or data.
+- Dependency direction: ui -> notes, lib. persistence -> notes. lib and notes never import from ui or persistence.
   - `src/lib/interaction/`: generic engine (geometry, handle table, gesture state machine, `useGesture`). No imports from `notes/` or `ui/`.
   - `src/notes/`: types, constants, reducer. No React imports.
-  - `src/data/`: async `NoteRepository` port, localStorage adapter, storage parser.
+  - `src/persistence/`: async `NoteRepository` port, localStorage adapter, storage parser.
   - `src/ui/`: components. `App.tsx` and `main.tsx` are the composition root.
-- Gesture state is a discriminated union. Handle every case exhaustively (`assertNever`).
+- Gesture state is a discriminated union. Handle every case exhaustively (the `switch-exhaustiveness-check` lint rule enforces it).
 - During a gesture update a ref or local preview and use `transform`. Write to the store once, on release. Cancel (Escape, pointercancel, lost capture) never commits.
 - One definition per shared rule: clamp, minimum size, handle table. Prefer data tables to repeated switches.
 - Constants live in `notes/constants.ts`. No magic numbers in components.

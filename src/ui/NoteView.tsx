@@ -71,7 +71,7 @@ export const NoteView = memo(function NoteView({
           onFinish={(text) => {
             onCommit(note.id, text);
           }}
-          onEscape={() => {
+          onLeave={() => {
             noteRef.current?.focus();
           }}
         />
