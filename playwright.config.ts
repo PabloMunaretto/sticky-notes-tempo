@@ -12,7 +12,8 @@ export default defineConfig({
   testDir: 'e2e',
   forbidOnly: true,
   reporter: 'list',
-  use: { viewport },
+  // Reduced motion turns the spawn animation off, so boxes are measured at their final size.
+  use: { viewport, reducedMotion: 'reduce' },
   webServer: [
     // Both servers start together and share one project, so Vite's command lock is bypassed.
     server('pnpm build --bypass-lock && pnpm preview --bypass-lock', 4173),
