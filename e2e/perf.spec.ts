@@ -67,7 +67,7 @@ test.describe('with 1,000 notes', () => {
 
     expect(siblingRenders).toBe(0); // C1, C15
     expect(result.renders[draggedId] ?? 0).toBeLessThanOrEqual(result.frames + 2); // C7
-    expect(result.longTasks).toBe(BUDGET.longTasks); // C3
+    expect(result.longTasks, result.longTaskDetails.join(', ')).toBe(BUDGET.longTasks); // C3
     expect(result.slowPointerMoves).toBe(BUDGET.slowPointerMoves); // C4
     expect(result.frameP95Ms).toBeLessThanOrEqual(BUDGET.frameP95Ms); // C2
   });

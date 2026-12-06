@@ -3,6 +3,8 @@ export interface PerfSnapshot {
   readonly storageWrites: number;
   readonly appFrameRequests: number;
   readonly longTasks: number;
+  /** Start (ms since reset) and duration of each long task, to tell press, moves and release apart. */
+  readonly longTaskDetails: readonly string[];
   readonly slowPointerMoves: number;
   readonly frames: number;
   readonly frameP95Ms: number;
@@ -21,6 +23,8 @@ let renders = new Map<string, number>();
 let storageWrites = 0;
 let appFrameRequests = 0;
 let longTasks = 0;
+let longTaskDetails: string[] = [];
+let resetAt = 0;
 let slowPointerMoves = 0;
 let frameIntervals: number[] = [];
 
@@ -54,7 +58,12 @@ export function installPerfProbe(): void {
   nativeRaf(tick);
 
   new PerformanceObserver((list) => {
-    longTasks += list.getEntries().length;
+    for (const entry of list.getEntries()) {
+      longTasks += 1;
+      longTaskDetails.push(
+        `${String(Math.round(entry.startTime - resetAt))}ms +${String(Math.round(entry.duration))}ms`,
+      );
+    }
   }).observe({ type: 'longtask' });
   // `durationThreshold` is missing from the DOM typings for Event Timing.
   const eventTiming: PerformanceObserverInit & { durationThreshold: number } = {
@@ -71,6 +80,8 @@ export function installPerfProbe(): void {
       storageWrites = 0;
       appFrameRequests = 0;
       longTasks = 0;
+      longTaskDetails = [];
+      resetAt = performance.now();
       slowPointerMoves = 0;
       frameIntervals = [];
     },
@@ -79,6 +90,7 @@ export function installPerfProbe(): void {
       storageWrites,
       appFrameRequests,
       longTasks,
+      longTaskDetails: [...longTaskDetails],
       slowPointerMoves,
       frames: frameIntervals.length,
       frameP95Ms: percentile95(frameIntervals),

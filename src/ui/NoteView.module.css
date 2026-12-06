@@ -46,6 +46,7 @@
 .note[data-lifted='true'] {
   cursor: grabbing;
   box-shadow: 0 8px 18px rgb(0 0 0 / 30%);
+  will-change: transform;
 }
 
 .note[data-over-trash='true'] {

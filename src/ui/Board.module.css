@@ -8,15 +8,19 @@
     var(--board);
 }
 
-/* One cursor for the whole page while a gesture runs, wherever the pointer is. */
-.board[data-gesture='dragging'],
-.board[data-gesture='dragging'] * {
-  cursor: grabbing !important;
+/* One cursor everywhere while a gesture runs. A single overlay avoids restyling every note. */
+.shield {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
 }
 
-.board[data-gesture='creating'],
-.board[data-gesture='creating'] * {
-  cursor: crosshair !important;
+.shield[data-cursor='dragging'] {
+  cursor: grabbing;
+}
+
+.shield[data-cursor='creating'] {
+  cursor: crosshair;
 }
 
 .layer {

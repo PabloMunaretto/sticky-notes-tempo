@@ -123,7 +123,7 @@ export function Board({ notes, dispatch }: BoardProps) {
     gesture.kind === 'creating' || gesture.kind === 'resizing' ? gesture.preview : null;
 
   return (
-    <div data-testid="board" className={styles['board']} data-gesture={gesture.kind}>
+    <div data-testid="board" className={styles['board']}>
       <div
         ref={boardRef}
         className={styles['layer']}
@@ -173,6 +173,9 @@ export function Board({ notes, dispatch }: BoardProps) {
       )}
       {picked && gesture.kind === 'idle' && editingId !== picked.id && (
         <ColorPicker value={picked.color} style={pickerPosition(picked.rect)} onPick={recolor} />
+      )}
+      {(gesture.kind === 'dragging' || gesture.kind === 'creating') && (
+        <div className={styles['shield']} data-cursor={gesture.kind} />
       )}
       <TrashZone ref={trashRef} active={gesture.kind === 'dragging' && gesture.overTrash} />
       <div role="status">
