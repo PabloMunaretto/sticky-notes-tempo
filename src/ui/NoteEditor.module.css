@@ -10,7 +10,7 @@
   background: transparent;
   font: inherit;
   resize: none;
-  outline: 2px solid #2b6cb0;
+  outline: 2px solid var(--accent);
   cursor: text;
   user-select: text;
 }

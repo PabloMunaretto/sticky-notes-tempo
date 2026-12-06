@@ -6,6 +6,7 @@ import type { Notes } from './notes/types';
 export function useNotes(repository: NoteRepository) {
   const [notes, dispatch] = useReducer(notesReducer, []);
   const [ready, setReady] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
   const loadedRef = useRef<Notes | null>(null);
 
   useEffect(() => {
@@ -29,10 +30,16 @@ export function useNotes(repository: NoteRepository) {
     // Skip until the user changes something: saving right after load could overwrite
     // stored data this build could not read with an empty list.
     if (!ready || notes === loadedRef.current) return;
-    repository.save(notes).catch((error: unknown) => {
-      console.error('Could not save notes', error);
-    });
+    repository.save(notes).then(
+      () => {
+        setSaveFailed(false);
+      },
+      (error: unknown) => {
+        console.error('Could not save notes', error);
+        setSaveFailed(true);
+      },
+    );
   }, [repository, notes, ready]);
 
-  return { notes, dispatch, ready };
+  return { notes, dispatch, ready, saveFailed };
 }

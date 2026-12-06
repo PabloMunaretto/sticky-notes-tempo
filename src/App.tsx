@@ -2,6 +2,7 @@ import { createSeedRepository } from './dev/seedNotes';
 import { useNotes } from './useNotes';
 import { createLocalStorageRepository } from './persistence/localStorageRepository';
 import { Board } from './ui/Board';
+import { TopBar } from './ui/TopBar';
 
 function createRepository() {
   // `?seed=1000` swaps storage for generated notes; the branch is removed from production builds.
@@ -12,6 +13,12 @@ function createRepository() {
 const repository = createRepository();
 
 export function App() {
-  const { notes, dispatch, ready } = useNotes(repository);
-  return ready ? <Board notes={notes} dispatch={dispatch} /> : null;
+  const { notes, dispatch, ready, saveFailed } = useNotes(repository);
+  if (!ready) return null;
+  return (
+    <>
+      <TopBar count={notes.length} saveFailed={saveFailed} />
+      <Board notes={notes} dispatch={dispatch} />
+    </>
+  );
 }

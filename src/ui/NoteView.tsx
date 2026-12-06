@@ -17,7 +17,10 @@ interface NoteViewProps {
   readonly preview: Rect | null;
   readonly overTrash: boolean;
   readonly editing: boolean;
+  readonly selected: boolean;
+  readonly fresh: boolean;
   readonly onPress: (event: ReactPointerEvent<HTMLElement>, target: PressTarget<NoteId>) => void;
+  readonly onSelect: (id: NoteId) => void;
   readonly onEdit: (id: NoteId) => void;
   readonly onCommit: (id: NoteId, text: string) => void;
   readonly onDelete: (note: Note) => void;
@@ -28,7 +31,10 @@ export const NoteView = memo(function NoteView({
   preview,
   overTrash,
   editing,
+  selected,
+  fresh,
   onPress,
+  onSelect,
   onEdit,
   onCommit,
   onDelete,
@@ -60,6 +66,8 @@ export const NoteView = memo(function NoteView({
       aria-description="Press Enter to edit, Delete to remove"
       data-lifted={preview !== null}
       data-over-trash={overTrash}
+      data-selected={selected}
+      data-fresh={fresh}
       style={{ ...rectStyle(rect), zIndex: note.z, background: PALETTE[note.color] }}
       onPointerDown={(event) => {
         onPress(event, { kind: 'note', id: note.id, rect: note.rect });
@@ -68,6 +76,9 @@ export const NoteView = memo(function NoteView({
         onEdit(note.id);
       }}
       onKeyDown={onKeyDown}
+      onFocus={() => {
+        onSelect(note.id);
+      }}
     >
       {editing ? (
         <NoteEditor
@@ -82,7 +93,7 @@ export const NoteView = memo(function NoteView({
       ) : (
         <p className={styles['text']}>{note.text}</p>
       )}
-      <ResizeHandles onPress={pressHandle} />
+      {!editing && <ResizeHandles onPress={pressHandle} />}
     </div>
   );
 });

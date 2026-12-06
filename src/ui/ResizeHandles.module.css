@@ -1,11 +1,18 @@
+/* An 18px hit area around a 10px visible square, so the handles are easy to grab. */
 .handle {
   position: absolute;
-  width: 10px;
-  height: 10px;
-  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
   transform: translate(-50%, -50%);
-  border: 1px solid #5b6770;
-  border-radius: 2px;
-  background: #fff;
   opacity: 0;
+}
+
+.handle::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  box-sizing: border-box;
+  border: 1px solid var(--ink-muted);
+  border-radius: 2px;
+  background: var(--surface);
 }

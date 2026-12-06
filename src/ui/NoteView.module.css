@@ -1,16 +1,29 @@
+@keyframes pop {
+  from {
+    scale: 0.9;
+    opacity: 0;
+  }
+}
+
 .note {
   position: absolute;
   top: 0;
   left: 0;
   box-sizing: border-box;
   border-radius: 4px;
+  color: var(--ink);
   box-shadow: 0 1px 3px rgb(0 0 0 / 25%);
   cursor: grab;
   user-select: none;
 }
 
-.note:focus-visible {
-  outline: 2px solid #2b6cb0;
+.note[data-fresh='true'] {
+  animation: pop var(--motion) ease-out;
+}
+
+.note:focus-visible,
+.note[data-selected='true'] {
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -25,7 +38,8 @@
   pointer-events: none;
 }
 
-.note:hover > [data-handle] {
+.note:hover > [data-handle],
+.note[data-selected='true'] > [data-handle] {
   opacity: 1;
 }
 

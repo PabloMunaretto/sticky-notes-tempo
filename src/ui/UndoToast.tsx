@@ -31,6 +31,10 @@ export function UndoToast({ onUndo, onExpire }: UndoToastProps) {
       <button type="button" className={styles['undo']} onClick={onUndo}>
         Undo
       </button>
+      <span
+        className={styles['countdown']}
+        style={{ animationDuration: `${String(UNDO_TIMEOUT_MS)}ms` }}
+      />
     </div>
   );
 }

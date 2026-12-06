@@ -1,9 +1,22 @@
 .board {
   position: relative;
-  width: 100%;
-  height: 100%;
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
-  background: #e9ecef;
+  background:
+    radial-gradient(var(--dot) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--board);
+}
+
+/* One cursor for the whole page while a gesture runs, wherever the pointer is. */
+.board[data-gesture='dragging'],
+.board[data-gesture='dragging'] * {
+  cursor: grabbing !important;
+}
+
+.board[data-gesture='creating'],
+.board[data-gesture='creating'] * {
+  cursor: crosshair !important;
 }
 
 .layer {
@@ -18,6 +31,30 @@
   top: 0;
   left: 0;
   box-sizing: border-box;
-  border: 2px dashed #5b6770;
+  border: 2px dashed var(--ink-muted);
   border-radius: 4px;
+}
+
+.size {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--toast);
+  color: var(--toast-ink);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink-muted);
+  font-size: 18px;
+  pointer-events: none;
 }

@@ -1,3 +1,25 @@
+:root {
+  /* Design tokens: every color and the motion duration are defined here once. */
+  --ink: #1f2933;
+  --ink-muted: #52606d;
+  --accent: #2b6cb0;
+  --danger: #c92a2a;
+  --surface: #ffffff;
+  --board: #eef1f4;
+  --dot: #cbd2d9;
+  --line: #d9e0e6;
+  --toast: #212529;
+  --toast-ink: #ffffff;
+  --toast-accent: #ffd43b;
+  --motion: 150ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0ms;
+  }
+}
+
 html,
 body,
 #root {
@@ -5,7 +27,13 @@ body,
   margin: 0;
 }
 
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
 body {
   overflow: hidden;
+  color: var(--ink);
   font-family: system-ui, sans-serif;
 }

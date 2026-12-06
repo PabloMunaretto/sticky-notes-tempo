@@ -112,3 +112,27 @@ test('Escape discards the edit', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(note).not.toContainText('Discard me');
 });
+
+test('new notes are yellow and can be recolored, also after a reload', async ({ page }) => {
+  const note = await drawNote(page);
+  await expect(note).toHaveCSS('background-color', 'rgb(255, 243, 168)');
+  await page.getByRole('radio', { name: 'pink' }).click();
+  await expect(note).toHaveCSS('background-color', 'rgb(255, 214, 224)');
+  await page.reload();
+  await expect(page.getByRole('group').first()).toHaveCSS('background-color', 'rgb(255, 214, 224)');
+});
+
+test('shows the note count, the size while drawing and no handles while editing', async ({
+  page,
+}) => {
+  await expect(page.getByText('Drag anywhere on the board')).toBeVisible();
+  await page.mouse.move(200, 150);
+  await page.mouse.down();
+  await page.mouse.move(360, 250, { steps: 4 });
+  await expect(page.getByText('160 x 100')).toBeVisible();
+  await page.mouse.up();
+  await expect(page.getByText('1 note', { exact: true })).toBeVisible();
+  await expect(page.locator('[data-handle]')).toHaveCount(0); // the new note is being edited
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-handle]')).toHaveCount(8);
+});
